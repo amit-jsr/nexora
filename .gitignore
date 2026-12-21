@@ -1,0 +1,28 @@
+# secrets (the .env.example template is the one .env file that is committed)
+**/.env
+**/.env.*
+!**/.env.example
+
+# local data: audio/video recordings, transcripts, SQLite DB
+# never commit personal interview recordings
+**/data/
+*.db
+*.db-wal
+*.db-shm
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+**/.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code: personal settings stay local, shared skills are committed
+.claude/settings.local.json
