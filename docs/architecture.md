@@ -66,7 +66,7 @@ Recordings are files in `data/recordings/session_<id>/`, not in the database.
 
 ## Limits and what comes next
 
-SQLite and local files fit one person running it on their own machine, which is what this is built for. They stop fitting when:
+The current build keeps data in SQLite and recordings on local disk, which fits a single server. That stops fitting when:
 
 - many people use it at once (SQLite allows one writer at a time), or
 - it runs on more than one server (the database file and recordings are on local disk).
