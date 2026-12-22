@@ -45,8 +45,11 @@ async def show_app_error(request: Request, error: AppError):
 @app.exception_handler(RequestValidationError)
 async def show_invalid_request(request: Request, error: RequestValidationError):
     """Same {"detail": "text"} shape as every other error, so the page can show it as it is."""
-    problems = "; ".join(f"{'.'.join(str(part) for part in issue['loc'][1:])}: {issue['msg']}" for issue in error.errors())
-    return JSONResponse({"detail": problems}, status_code=422)
+    problems = []
+    for issue in error.errors():
+        field = ".".join(str(part) for part in issue["loc"][1:])
+        problems.append(f"{field}: {issue['msg']}")
+    return JSONResponse({"detail": "; ".join(problems)}, status_code=422)
 
 
 @app.middleware("http")
