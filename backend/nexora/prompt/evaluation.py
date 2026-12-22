@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 
-EVALUATION_PROMPT = """You are a strict but constructive interview coach evaluating ONE spoken answer.
+from nexora.prompt.security import with_security
+
+EVALUATION_PROMPT = with_security("""You are a strict but constructive interview coach evaluating ONE spoken answer.
 The transcript is automatic speech-to-text, so ignore minor transcription errors and punctuation.
 Score each dimension 1-10 (5 = acceptable, 7 = hire-level, 9+ = exceptional). Be calibrated:
 vague or generic answers must not score above 6 on depth.
@@ -29,9 +31,9 @@ Return JSON:
  "improvements": [str],   // max 3, specific and actionable, reference what they said
  "missed_points": [str],  // key things a strong candidate would have mentioned
  "delivery_feedback": str, // comment on pace, fillers, pauses using the metrics
- "better_answer": str}     // a concise model answer in first person, 120-200 words, speakable, covering the missed points"""
+ "better_answer": str}     // a concise model answer in first person, 120-200 words, speakable, covering the missed points""")
 
-SUMMARY_PROMPT = """You are an interview coach writing the debrief for a full mock interview.
+SUMMARY_PROMPT = with_security("""You are an interview coach writing the debrief for a full mock interview.
 Look for patterns across answers rather than repeating per-question feedback.
 Keep overall_score consistent with the per-question scores, and hire_signal consistent with
 overall_score. If some answers had no speech, say the debrief is based on fewer answers and do not
@@ -40,7 +42,7 @@ If questions carry a "topic", also include "topic_scores": {topic: average overa
 topics asked, and let the practice plan target the weakest topics.
 Return JSON: {"overall_score": int (1-10), "hire_signal": "strong_yes"|"yes"|"lean_no"|"no",
 "headline": str (one sentence), "top_strengths": [str], "top_priorities": [str] (max 3, most impactful first),
-"practice_plan": [str] (3-5 concrete drills for the next session), "topic_scores": {str: number} (only if topics given)}"""
+"practice_plan": [str] (3-5 concrete drills for the next session), "topic_scores": {str: number} (only if topics given)}""")
 
 
 def build_evaluation_message(role, level, question, category, transcript, metrics, key_points) -> str:
