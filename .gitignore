@@ -26,3 +26,6 @@ Thumbs.db
 
 # Claude Code: personal settings stay local, shared skills are committed
 .claude/settings.local.json
+
+# private planning notes: never committed
+extra/
