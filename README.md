@@ -5,7 +5,7 @@ Audio never leaves your system; only the transcript, delivery metrics, JD and re
 
 ## Setup
 
-Needs Python 3.10+ and a browser that can record from the microphone (used in Chrome and Edge).
+Needs Python 3.10+ and a browser that can record from the microphone.
 
 ```bash
 python -m venv .venv
@@ -47,7 +47,7 @@ Everything is stored in `data/interviews.db` (SQLite).
 - `backend/config/`, `helpers/`: settings and logging, PDF text extraction
 - `backend/tests/`: run with `cd backend && pytest -q` (Whisper and the LLM are stubbed)
 - `frontend/index.html`: the whole UI (vanilla JS, no build step)
-- `docs/`: `setup.md` and `architecture.md`. `CLAUDE.md`, `.claude/skills/` and `AI_USAGE.md`: how AI was used.
+- `docs/`: `setup.md` and `architecture.md`. `CLAUDE.md`, `.claude/` and `extra/AI_USAGE.md`: how AI was used.
 
 ## Notes
 

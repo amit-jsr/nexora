@@ -10,9 +10,9 @@ For what it does, see the [README](../README.md).
 | Python 3.10 or newer (tried on 3.12) | `python --version` (`python3` on Linux/macOS, `py` on Windows) | python.org. On Windows, tick "Add python.exe to PATH". |
 | Git | `git --version` | git-scm.com, or copy the project folder instead. |
 | An OpenAI API key | none | Create one in your OpenAI account. It needs credit. |
-| A browser with a microphone | none | Used in Chrome and Edge; others may work but were not checked. |
+| A browser with a microphone | none | Any browser that can record from the microphone. Which ones work has not been tested here. |
 
-The first start needs internet: Whisper (the speech model, about 480 MB for the default `small`) downloads then.
+The first start needs internet: Whisper (the speech model; its size depends on `WHISPER_MODEL`) downloads then.
 
 ## 2. Get the code
 

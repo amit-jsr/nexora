@@ -43,7 +43,7 @@ The steps of one interview and the app's rules are in [nexora/README.md](../back
 | `sessions` | one interview attempt | `uid` is the random id used in page URLs. `retry_of` and `source_uid` link attempts made with Retake. `settings_json` keeps every setup choice. `summary_json` is the final debrief. |
 | `questions` | one question | `position` orders them; a follow-up sits at its parent's position + 0.5 and has `parent_id`. |
 | `answers` | one recording, 1:1 with a question | Holds the video path, then the transcript and metrics, then the evaluation, filled in as each step finishes. |
-| `llm_usage` | one LLM call | Holds the step (for example scoring an answer), the tokens and the time it took. Failed calls are counted too. |
+| `llm_usage` | one LLM call | Holds the step (for example scoring an answer), the tokens and the time it took. A call whose reply was unusable is counted too. |
 
 Recordings are files in `data/recordings/session_<id>/`, not in the database.
 
