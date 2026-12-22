@@ -99,7 +99,7 @@ static folders, because those catch every path the API did not.
 
 | To change | Edit |
 |---|---|
-| The wording of a prompt | The file in `nexora/prompt/` (the text and the function that builds the message) |
+| The wording of a prompt | The file in `nexora/prompt/` (the text and the function that builds the message). The safety rules shared by every prompt are in `security.py` |
 | A setting or its default | `config/settings.py`, then `.env.example` and the table in [setup.md](setup.md) |
 | What counts as a filler word | `FILLERS` in `handler/delivery_metrics.py` |
 | What a new session may contain | `handler/schema.py` |

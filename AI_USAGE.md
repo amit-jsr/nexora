@@ -31,5 +31,5 @@ Code wrote and changed code in the repository under my direction: the layered ba
 
 ## 4. How validation was checked
 
-- `pytest -q`: 49 tests, with Whisper and OpenAI stubbed. Coverage of the app code is about 93%.
+- `pytest -q`: 54 tests, with Whisper and OpenAI stubbed. Coverage of the app code is about 93%.
 - A review of the code against the rules in `CLAUDE.md`.
