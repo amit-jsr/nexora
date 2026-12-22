@@ -73,3 +73,5 @@ The current build keeps data in SQLite and recordings on local disk, which fits 
 
 Then the move is Postgres for the data and object storage for recordings, with Whisper and the LLM calls on a
 background worker. `db_engine/` and `nexora/storage/` change, and so do the recording paths. Not built yet.
+
+A larger idea for the feedback itself, not built yet, is in [future-work.md](future-work.md).

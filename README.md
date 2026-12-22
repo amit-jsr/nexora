@@ -47,7 +47,7 @@ Everything is stored in `data/interviews.db` (SQLite).
 - `backend/config/`, `helpers/`: settings and logging, PDF text extraction
 - `backend/tests/`: run with `cd backend && pytest -q` (Whisper and the LLM are stubbed)
 - `frontend/index.html`: the whole UI (vanilla JS, no build step)
-- `docs/`: `setup.md` and `architecture.md`. `CLAUDE.md`, `.claude/` and `extra/AI_USAGE.md`: how AI was used.
+- `docs/`: `setup.md`, `architecture.md`, `implementation.md` and `future-work.md`. `CLAUDE.md`, `.claude/` and `AI_USAGE.md`: how AI was used.
 
 ## Notes
 
